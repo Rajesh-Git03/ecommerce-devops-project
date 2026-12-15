@@ -1,0 +1,28 @@
+
+namespace: ecommerce
+
+frontend:
+  name: ecommerce-frontend
+  image: ecommerce-frontend
+  tag: v2
+  replicas: 1
+  port: 80
+
+backend:
+  name: ecommerce-backend
+  image: ecommerce-devops-project-backend
+  tag: latest
+  replicas: 1
+  port: 5000
+
+postgres:
+  name: ecommerce-postgres
+  image: postgres
+  tag: "16"
+  replicas: 1
+  port: 5432
+
+ingress:
+  enabled: true
+  className: nginx
+  host: ecommerce.local
