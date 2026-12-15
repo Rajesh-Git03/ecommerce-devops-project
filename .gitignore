@@ -1,0 +1,27 @@
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+
+# Secrets and environment files
+.env
+.env.*
+secret.yaml
+
+# Node
+node_modules/
+dist/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Kubernetes local files
+.kube/
+
+# IDE
+.vscode/
+.idea/

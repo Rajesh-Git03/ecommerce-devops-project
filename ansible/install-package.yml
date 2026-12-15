@@ -1,0 +1,11 @@
+---
+- name: Install packages on Ubuntu
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Install tree package
+      ansible.builtin.apt:
+        name: tree
+        state: present
+        update_cache: true

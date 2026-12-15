@@ -1,0 +1,21 @@
+
+---
+- name: Install multiple packages on Ubuntu
+  hosts: local
+  become: true
+
+  vars:
+    packages:
+      - tree
+      - curl
+      - wget
+      - git
+      - unzip
+
+  tasks:
+    - name: Install required packages
+      ansible.builtin.apt:
+        name: "{{ item }}"
+        state: present
+        update_cache: true
+      loop: "{{ packages }}"

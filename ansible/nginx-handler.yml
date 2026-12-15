@@ -1,0 +1,38 @@
+
+---
+- name: Demonstrate Ansible handlers
+  hosts: local
+  become: true
+
+  tasks:
+    - name: Install nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+
+    - name: Start nginx service
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true
+
+    - name: Update nginx configuration
+      ansible.builtin.copy:
+        content: |
+          server {
+              listen 80 default_server;
+              server_name _;
+              root /var/www/html;
+              index index.html;
+          }
+        dest: /etc/nginx/sites-available/default
+        mode: '0644'
+      notify: Restart nginx
+
+  handlers:
+    - name: Restart nginx
+      ansible.builtin.service:
+        name: nginx
+        state: restarted
+

@@ -1,0 +1,19 @@
+
+---
+- name: Deploy e-commerce webpage
+  hosts: local
+  become: true
+
+  vars:
+    app_name: "Ecommerce Application"
+    app_environment: "Development"
+    app_port: 8080
+
+  tasks:
+    - name: Deploy HTML template
+      ansible.builtin.template:
+        src: templates/index.html.j2
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'

@@ -1,0 +1,7 @@
+---
+- name: Configure Nginx using Ansible Role
+  hosts: local
+  become: true
+
+  roles:
+    - nginx

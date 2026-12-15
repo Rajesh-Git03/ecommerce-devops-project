@@ -1,0 +1,22 @@
+
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: storage-test
+  namespace: ecommerce
+
+spec:
+  containers:
+    - name: storage-container
+      image: busybox
+      command: ["sh", "-c", "sleep 3600"]
+
+      volumeMounts:
+        - name: ecommerce-storage
+          mountPath: /data
+
+  volumes:
+    - name: ecommerce-storage
+      persistentVolumeClaim:
+        claimName: ecommerce-pvc

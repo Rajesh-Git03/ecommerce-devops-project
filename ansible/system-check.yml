@@ -1,0 +1,29 @@
+---
+- name: Check Ubuntu server information
+  hosts: local
+  become: false
+
+  tasks:
+    - name: Display hostname
+      command: hostname
+      register: hostname_output
+
+    - name: Display operating system
+      command: cat /etc/os-release
+      register: os_output
+
+    - name: Display disk space
+      command: df -h /
+      register: disk_output
+
+    - name: Print hostname
+      debug:
+        msg: "Hostname: {{ hostname_output.stdout }}"
+
+    - name: Print operating system
+      debug:
+        msg: "{{ os_output.stdout }}"
+
+    - name: Print disk space
+      debug:
+        msg: "{{ disk_output.stdout }}"
