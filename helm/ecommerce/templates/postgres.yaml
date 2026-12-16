@@ -35,15 +35,9 @@ spec:
             - name: POSTGRES_DB
               value: ecommerce
             - name: POSTGRES_USER
-              valueFrom:
-                secretKeyRef:
-                  name: ecommerce-secret
-                  key: DB_USERNAME
+              value: ecommerce_user
             - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: ecommerce-secret
-                  key: DB_PASSWORD
+              value: demo_password123
             - name: PGDATA
               value: /var/lib/postgresql/data/pgdata
           volumeMounts:
